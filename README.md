@@ -91,14 +91,18 @@ The GUI never keeps its own list of items. `MainFrame` asks `Library` for them a
 
 ## Reflection
 
-The hardest thing was synchronizing the GUI with the model. When i reduced the model the only thing magazine had was the number of the issue. There was no publisher. Until i modified the old calls it wont compile for the form and table.
+The hardest bit was getting the GUI to sync with the model. When I reduced the model the only thing magazine had was the issue number. There was no publisher. It wouldn't compile for the form and table until I'd modified the old calls.
 
-One thing that took me a while to figure out was the sorter of the table. If you sort the row you clicked on can be a different index in the table model. You have to use convertRowIndexToModel.
+One thing that took me a while was the table sorter. Sorting only changes how rows are displayed, so the row you click is a different index in the table model. I had to use convertRowIndexToModel to find the right item, or Update, Delete and Borrow would act on the wrong one.
 
-Also what took me a while was saving to csv file. If you have a comma in your title it will split it into columns unless you use quotes to wrap the value.
+Also what took me a while to work out was saving to a CSV file. If you've got a comma in your title it will split that into separate columns unless you've got the value in quotes.
 
-I found that having each class do one thing makes the code nicer to read. So Library does storing and searching of items. The gui shows the items. The model classes make sure they keep their data safe.
+I found that having each class do one thing makes the code much nicer to read. Library is responsible for the storage and searching of the items. The GUI is responsible for displaying the items. The model classes are responsible for keeping their data safe.
 
-I also found that i should write the model and Library first. Then the window. Makes it easier to find your errors as they're in smaller pieces.
+I also found that I should write the model and library first, then the window. That makes it a lot easier to find your errors as they're in smaller chunks.
 
-Abstraction. I use it in libraryItem. It's an abstract class so you can't make a LibraryItem. Book and Magazine need to implement getType, getDetails. Inheritance for title, year and code for borrowing. They can use super(). for title, year and borrowing. Encapsulation. All the variables are private. The setters will refuse to set bad values. If you try to set a title that is empty or a year not in range between 1450 and current year. The setters are all final. As the constructors use them. Polymorphism i use it in Library.search() and in the table they take a LibraryItem. Also Book.matches() where it checks for author. They make their own details text in each class. I use the Borrowable interface. With borrow(), returnItem() and isBorrowed() so the borrow and return buttons can work for any item. There is no copy of the data in the gui. It recreates the table from the Library if anything changes.
+Abstraction: I use it in Libraryitem. It's an abstract class so you can't actually make a LibraryItem. Book and Magazine have to implement getType () and getDetails (). Inheritance is used for title, year and code for borrowing. They can all use super() for title, year and borrowing. 
+
+Encapsulation: all the variables are private. The setters will refuse to set bad values. If you try to set a title that is blank or a year outside the range of 1450 to the current year then the setter will refuse to set it. All the setters are final as the constructors use them. 
+
+Polymorphism: I use it in Library.search() and in the table where they take a LibraryItem. I also have Book.matches() which is used to check for author. Each class makes its own details text. I use the Borrowable interface with borrow(), returnItem() and isBorrowed() so that the borrow and return buttons will work for any item. There is no copy of the data in the gui. The table is simply recreated from the Library if anything changes.
