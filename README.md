@@ -1,6 +1,6 @@
 # Personal Library Manager
 
-A desktop app written in Java Swing for keeping track of a personal collection of books and magazines. It was built to practice object-oriented design (abstraction, inheritance, encapsulation, polymorphism and interfaces) in a working GUI.
+A desktop Java Swing application to manage someone's own personal collection of books and magazines. This is for learning OOP in a real GUI application.
 
 **Author:** Camz Lourence L. Estillore<br>
 **Section:** G7<br>
