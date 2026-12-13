@@ -41,7 +41,6 @@ private final ItemFormPanel form = new ItemFormPanel();
 private final JTextField searchField = new JTextField(20);
 private final JLabel countLabel = new JLabel();
 
-// cells not editable, editing is done with the form
 private final DefaultTableModel tableModel = new DefaultTableModel(COLUMNS, 0) {
 @Override
 public boolean isCellEditable(int row, int column) {
@@ -50,7 +49,7 @@ return false;
 
 @Override
 public Class<?> getColumnClass(int column) {
-return (column == 0 || column == 4) ? Integer.class : String.class; 
+return (column == 0 || column == 4) ? Integer.class : String.class;
 }
 };
 private final JTable table = new JTable(tableModel);
@@ -64,7 +63,6 @@ setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 library.loadSampleData();
 
 setJMenuBar(createMenuBar());
-
 setLayout(new BorderLayout(10, 10));
 add(form, BorderLayout.NORTH);
 add(createTablePanel(), BorderLayout.CENTER);
@@ -108,14 +106,14 @@ searchPanel.add(clearSearchButton);
 searchPanel.add(countLabel);
 
 searchButton.addActionListener(e -> doSearch());
-searchField.addActionListener(e -> doSearch()); 
+searchField.addActionListener(e -> doSearch());
 clearSearchButton.addActionListener(e -> {
 searchField.setText("");
 refreshTable();
 });
 
 table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-table.setAutoCreateRowSorter(true); 
+table.setAutoCreateRowSorter(true);
 table.setRowHeight(22);
 table.getTableHeader().setReorderingAllowed(false);
 table.getColumnModel().getColumn(0).setPreferredWidth(40);
@@ -126,7 +124,6 @@ table.getColumnModel().getColumn(4).setPreferredWidth(50);
 table.getColumnModel().getColumn(5).setPreferredWidth(100);
 table.getColumnModel().getColumn(6).setPreferredWidth(180);
 
-
 table.getSelectionModel().addListSelectionListener(e -> {
 if (!e.getValueIsAdjusting()) {
 LibraryItem item = getSelectedItem();
@@ -136,7 +133,6 @@ form.setTypeLocked(true);
 }
 }
 });
-
 
 table.addMouseListener(new MouseAdapter() {
 @Override
@@ -184,7 +180,6 @@ panel.add(clearButton);
 return panel;
 }
 
-
 private void refreshTable() {
 tableModel.setRowCount(0);
 List<LibraryItem> items = library.search(searchField.getText());
@@ -202,12 +197,10 @@ statusOf(item)
 countLabel.setText("   Showing " + items.size() + " of " + library.size() + " item(s)");
 }
 
-// only books have an author, magazines show a dash
 private String authorOf(LibraryItem item) {
 return item instanceof Book ? ((Book) item).getAuthor() : "-";
 }
 
-// books show their genre, magazines show their issue number in the same column
 private String genreOf(LibraryItem item) {
 if (item instanceof Book) {
 return ((Book) item).getGenre();
@@ -221,7 +214,7 @@ return "-";
 private String statusOf(LibraryItem item) {
 if (item instanceof Borrowable) {
 Borrowable b = (Borrowable) item;
-return b.isBorrowed() ? "Borrowed (" + item.getBorrowedBy() + ")" : "Available";
+return b.isBorrowed() ? "Borrowed" : "Available";
 }
 return "N/A";
 }
@@ -231,12 +224,11 @@ int viewRow = table.getSelectedRow();
 if (viewRow < 0) {
 return null;
 }
-int modelRow = table.convertRowIndexToModel(viewRow); 
+int modelRow = table.convertRowIndexToModel(viewRow);
 int id = (Integer) tableModel.getValueAt(modelRow, 0);
 return library.findById(id);
 }
 
-// reselect the same item after refreshing
 private void selectById(int id) {
 for (int row = 0; row < table.getRowCount(); row++) {
 int modelRow = table.convertRowIndexToModel(row);
@@ -273,7 +265,7 @@ return;
 try {
 LibraryItem updated = form.buildItem(selected.getId());
 if (selected.isBorrowed()) {
-updated.borrow(selected.getBorrowedBy()); 
+updated.borrow(selected.getBorrowedBy());
 }
 library.update(updated);
 refreshTable();
@@ -318,7 +310,7 @@ return;
 
 String name = JOptionPane.showInputDialog(this, "Enter the borrower's name:",
 "Borrow Item", JOptionPane.QUESTION_MESSAGE);
-if (name == null) { 
+if (name == null) {
 return;
 }
 if (name.trim().isEmpty()) {
@@ -383,7 +375,6 @@ return;
 }
 File file = chooser.getSelectedFile();
 if (!file.getName().toLowerCase().endsWith(".csv")) {
-
 file = new File(file.getParentFile(), file.getName() + ".csv");
 }
 try {
@@ -401,7 +392,7 @@ return;
 }
 File file = chooser.getSelectedFile();
 try {
-library.loadFromFile(file); 
+library.loadFromFile(file);
 searchField.setText("");
 refreshTable();
 clearForm();
