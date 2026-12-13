@@ -8,6 +8,7 @@ A desktop Java Swing application to manage someone's own personal collection of 
 
 ![Personal Library Manager screenshot](docs/screenshot.png)
 
+
 ![UML class diagram](docs/uml.png)
 
 ## Features
