@@ -17,7 +17,7 @@ A desktop Java Swing application to manage someone's own personal collection of 
 |---|---|
 | **Manage items** | Add books and magazines with a validated form, edit the selected row, or delete it after a confirmation dialog. Invalid input is rejected with a clear message and the item stays unchanged. |
 | **Search** | Filter by title or author (case-insensitive) with the **Search** button or the **Enter** key. **Clear** resets the table. A counter shows how many items match. |
-| **Borrow / Return** | Enter a borrower's name when borrowing, and the Status column shows who has the item. Items that are already borrowed are rejected with a clear message. |
+| **Borrow / Return** | Enter a borrower's name when borrowing, and the Status column shows whether the item is Borrowed or Available. The borrower's name is kept out of the table for privacy. Items that are already borrowed are rejected with a clear message. |
 | **Details view** | Double-click a row to see every field of the item, including who borrowed it. |
 | **Sorting** | Click any column header to sort. ID and Year sort as numbers. |
 | **Save / Load** | Save the library to a CSV file and load it again later. A bad file never replaces the current library, and the error names the line that failed. |
